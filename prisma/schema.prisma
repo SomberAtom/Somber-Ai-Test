@@ -1,0 +1,31 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Enrollment {
+  id          String   @id @default(cuid())
+  name        String
+  email       String
+  courseSlug  String
+  paymentTier String   @default("free")
+  status      String   @default("pending")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([email, courseSlug])
+}
+
+model CourseAccess {
+  id         String   @id @default(cuid())
+  email      String
+  courseSlug String
+  source     String   @default("stripe")
+  grantedAt  DateTime @default(now())
+
+  @@unique([email, courseSlug])
+}
